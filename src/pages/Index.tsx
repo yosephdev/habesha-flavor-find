@@ -1,13 +1,36 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import FeaturedProducts from "@/components/FeaturedProducts";
+import BlogHighlights from "@/components/BlogHighlights";
+import Newsletter from "@/components/Newsletter";
+import DonationCTA from "@/components/DonationCTA";
+import CulturalHighlight from "@/components/CulturalHighlight";
+import { Helmet } from "react-helmet";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">Start building your amazing project here!</p>
+    <>
+      <Helmet>
+        <title>HabeshaFlavorFind - Your Gateway to Authentic Ethiopian Products</title>
+        <meta name="description" content="Discover authentic Ethiopian products, recipes, and cultural resources. HabeshaFlavorFind connects you with the best Ethiopian goods worldwide." />
+      </Helmet>
+      
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        
+        <main className="flex-grow">
+          <Hero />
+          <FeaturedProducts />
+          <CulturalHighlight />
+          <BlogHighlights />
+          <Newsletter />
+          <DonationCTA />
+        </main>
+        
+        <Footer />
       </div>
-    </div>
+    </>
   );
 };
 

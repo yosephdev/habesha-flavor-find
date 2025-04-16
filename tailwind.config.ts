@@ -52,6 +52,18 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				// Ethiopian-inspired colors
+				habesha: {
+					// Warm earth tones
+					terracotta: '#C35831',
+					coffee: '#6F4E37',
+					amber: '#FFBF00',
+					gold: '#D4AF37',
+					injera: '#E5DBCE',
+					berbere: '#9B2335',
+					teff: '#857E5F',
+					pottery: '#A0522D'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
