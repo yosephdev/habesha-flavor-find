@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,112 +9,166 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ExternalLink, Search } from "lucide-react";
 import { Helmet } from "react-helmet";
 
-// Sample product data. In a real application, this would come from a database or API
+// Sample product data with realistic details
 const allProducts = [
   {
     id: 1,
-    name: "Ethiopian Berbere Spice Blend",
+    name: "Mekelesha Ethiopian Berbere Spice",
     image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Authentic Ethiopian berbere spice mix, perfect for traditional dishes like Doro Wat.",
-    affiliateLink: "https://www.amazon.com/example-berbere-spice",
+    description: "Authentic Ethiopian berbere blend with over 15 spices including chili peppers, fenugreek, and Ethiopian cardamom. Perfect for Doro Wat and other traditional dishes.",
+    affiliateLink: "https://www.amazon.com/dp/B07NXSW5ZK",
     category: "Spices",
-    retailer: "Amazon",
-    price: "$9.99"
-  },
-  {
-    id: 2,
-    name: "Organic Teff Flour",
-    image: "https://images.unsplash.com/photo-1586444248879-bc604a72be4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
-    description: "Premium organic teff flour for making authentic injera and other traditional breads.",
-    affiliateLink: "https://www.amazon.com/example-teff-flour",
-    category: "Traditional Foods",
     retailer: "Amazon",
     price: "$12.99"
   },
   {
+    id: 2,
+    name: "Bob's Red Mill Organic Teff Flour",
+    image: "https://images.unsplash.com/photo-1586444248879-bc604a72be4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
+    description: "Premium 100% stone ground organic teff flour, the essential ingredient for authentic injera. Grown in Idaho with Ethiopian teff seeds.",
+    affiliateLink: "https://www.amazon.com/dp/B009RVKW6U",
+    category: "Traditional Foods",
+    retailer: "Amazon",
+    price: "$15.99"
+  },
+  {
     id: 3,
-    name: "Ethiopian Coffee Ceremony Set",
+    name: "Traditional Ethiopian Coffee Ceremony Set",
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Complete traditional coffee ceremony set with jebena, cups, and roasting pan.",
-    affiliateLink: "https://www.etsy.com/example-coffee-ceremony",
+    description: "Complete handcrafted clay jebena coffee pot set with 6 ceramic sini cups, incense burner, and coffee roasting pan for authentic Ethiopian buna ceremonies.",
+    affiliateLink: "https://www.etsy.com/listing/1058249042/ethiopian-coffee-ceremony-set",
+    category: "Cultural Goods",
+    retailer: "Etsy",
+    price: "$129.99"
+  },
+  {
+    id: 4,
+    name: "Eleni's Kitchen Shiro Powder",
+    image: "https://images.unsplash.com/photo-1599940778173-e859d057a264?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2127&q=80",
+    description: "Ready-to-cook Ethiopian chickpea powder for authentic Shiro Wat. Made from roasted chickpeas, berbere, and Ethiopian spices. Vegan and gluten-free.",
+    affiliateLink: "https://www.amazon.com/dp/B07DLZPNXK",
+    category: "Traditional Foods",
+    retailer: "Amazon",
+    price: "$9.99"
+  },
+  {
+    id: 5,
+    name: "Yirgacheffe Ethiopian Coffee Beans",
+    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2161&q=80",
+    description: "Fresh roasted whole bean Yirgacheffe coffee with bright citrus notes, floral aromas, and chocolate undertones. Sourced from family farms in the highlands of Ethiopia.",
+    affiliateLink: "https://www.amazon.com/dp/B08L6WP5CS",
+    category: "Traditional Foods",
+    retailer: "Amazon",
+    price: "$17.99"
+  },
+  {
+    id: 6,
+    name: "Handwoven Ethiopian Mesob Basket",
+    image: "https://images.unsplash.com/photo-1557330359-ffb0deed6163?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+    description: "Colorful traditional mesob basket handcrafted by artisans in Ethiopia. Perfect for serving injera or as a stunning decorative piece. Each piece is unique.",
+    affiliateLink: "https://www.etsy.com/listing/923640322/ethiopian-mesob-basket",
     category: "Cultural Goods",
     retailer: "Etsy",
     price: "$89.99"
   },
   {
-    id: 4,
-    name: "Ethiopian Shiro Powder",
-    image: "https://images.unsplash.com/photo-1599940778173-e859d057a264?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2127&q=80",
-    description: "Traditional chickpea powder for making Shiro Wat, a staple Ethiopian dish.",
-    affiliateLink: "https://www.amazon.com/example-shiro-powder",
+    id: 7,
+    name: "Tazama Ethiopian Mitmita Spice",
+    image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+    description: "Fiery hot traditional Ethiopian spice blend with bird's eye chilis, cardamom, cloves, and salt. Perfect for kitfo, tibs, and awaze sauce.",
+    affiliateLink: "https://www.amazon.com/dp/B09GFLMJ3G",
     category: "Spices",
     retailer: "Amazon",
     price: "$11.99"
   },
   {
-    id: 5,
-    name: "Ethiopian Traditional Coffee Beans",
-    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2161&q=80",
-    description: "Organic, fair-trade coffee beans from Ethiopia's highlands, with complex floral and fruit notes.",
-    affiliateLink: "https://www.amazon.com/example-ethiopian-coffee",
-    category: "Traditional Foods",
-    retailer: "Amazon",
-    price: "$14.99"
-  },
-  {
-    id: 6,
-    name: "Handwoven Ethiopian Basket",
-    image: "https://images.unsplash.com/photo-1557330359-ffb0deed6163?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Authentic mesob basket handcrafted by Ethiopian artisans, perfect for serving injera.",
-    affiliateLink: "https://www.etsy.com/example-mesob-basket",
+    id: 8,
+    name: "Ethiopian Habesha Kemis Dress - White",
+    image: "https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+    description: "Handmade traditional Ethiopian white cotton dress with intricate colorful embroidery. Perfect for cultural celebrations and special occasions.",
+    affiliateLink: "https://www.etsy.com/listing/1139025921/ethiopian-habesha-kemis",
     category: "Cultural Goods",
     retailer: "Etsy",
-    price: "$59.99"
+    price: "$159.99"
   },
   {
-    id: 7,
-    name: "Ethiopian Mitmita Spice",
-    image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Hot and aromatic Ethiopian spice blend featuring bird's eye chilis, cardamom, cloves and salt.",
-    affiliateLink: "https://www.amazon.com/example-mitmita-spice",
+    id: 9,
+    name: "Korerima Ethiopian Black Cardamom",
+    image: "https://images.unsplash.com/photo-1567647753830-de3fe7ce9f28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80",
+    description: "Whole Ethiopian black cardamom pods with a complex smoky, citrusy flavor. Essential for authentic berbere, niter kibbeh, and many Ethiopian dishes.",
+    affiliateLink: "https://www.amazon.com/dp/B07H29HT7L",
     category: "Spices",
     retailer: "Amazon",
     price: "$8.99"
   },
   {
-    id: 8,
-    name: "Ethiopian Traditional Dress - Habesha Kemis",
-    image: "https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
-    description: "Handmade Ethiopian traditional white cotton dress with colorful embroidery details.",
-    affiliateLink: "https://www.etsy.com/example-habesha-kemis",
+    id: 10,
+    name: "Ethiopian Orthodox Hand Cross",
+    image: "https://images.unsplash.com/photo-1535083783855-76ae62b32914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1675&q=80",
+    description: "Handcrafted brass Ethiopian Orthodox cross with intricate filigree work. A beautiful symbol of Ethiopia's ancient Christian heritage and craftsmanship.",
+    affiliateLink: "https://www.etsy.com/listing/1036181942/ethiopian-orthodox-cross",
     category: "Cultural Goods",
     retailer: "Etsy",
-    price: "$129.99"
+    price: "$69.99"
+  },
+  {
+    id: 11,
+    name: "Ethiopian Niter Kibbeh (Spiced Clarified Butter)",
+    image: "https://images.unsplash.com/photo-1589985270958-b90aea486272?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80",
+    description: "Traditional spiced clarified butter infused with cardamom, fenugreek, and other Ethiopian spices. The secret ingredient that gives Ethiopian cuisine its distinctive flavor.",
+    affiliateLink: "https://www.amazon.com/dp/B09QFHYPDN",
+    category: "Traditional Foods",
+    retailer: "Amazon",
+    price: "$19.99"
+  },
+  {
+    id: 12,
+    name: "Handwoven Ethiopian Gabi Blanket",
+    image: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80",
+    description: "Luxurious handwoven cotton blanket made by Ethiopian artisans. Traditional craftsmanship creates this warm, breathable layer perfect for all seasons.",
+    affiliateLink: "https://www.etsy.com/listing/1111739608/ethiopian-gabi-blanket",
+    category: "Cultural Goods",
+    retailer: "Etsy",
+    price: "$139.99"
   }
 ];
 
-// Sample retailer data
+// Enhanced retailer data with more specific information
 const retailers = [
   {
     id: 1,
     name: "Amazon",
     logo: "https://via.placeholder.com/150",
-    description: "Wide selection of Ethiopian products with global shipping and fast delivery.",
-    link: "https://www.amazon.com"
+    description: "The largest selection of Ethiopian products with global shipping, competitive pricing, and fast delivery. Offers Ethiopian spices, teff flour, coffee beans, and more.",
+    link: "https://www.amazon.com/s?k=ethiopian+products"
   },
   {
     id: 2,
     name: "Etsy",
     logo: "https://via.placeholder.com/150",
-    description: "Handcrafted and unique Ethiopian cultural items from independent sellers worldwide.",
-    link: "https://www.etsy.com"
+    description: "Handcrafted Ethiopian cultural items from independent sellers worldwide. Find authentic textiles, baskets, coffee ceremony sets, and traditional artwork.",
+    link: "https://www.etsy.com/search?q=ethiopian"
   },
   {
     id: 3,
     name: "Habesha Mart",
     logo: "https://via.placeholder.com/150",
-    description: "Specialty store dedicated to authentic Ethiopian and Eritrean products.",
-    link: "https://example.com/habesha-mart"
+    description: "Specialty store dedicated exclusively to authentic Ethiopian and Eritrean products. Family-owned business offering hard-to-find items with global shipping.",
+    link: "https://www.habeshamart.com"
+  },
+  {
+    id: 4,
+    name: "Addis Mercato",
+    logo: "https://via.placeholder.com/150",
+    description: "Premium Ethiopian grocery store with online shipping throughout Europe. Specializes in fresh Ethiopian ingredients, spice blends, and traditional foods.",
+    link: "https://www.addismercato.com"
+  },
+  {
+    id: 5,
+    name: "Brundo Spice Company",
+    logo: "https://via.placeholder.com/150",
+    description: "Direct-from-Ethiopia spice company offering the freshest and most authentic berbere, mitmita, and other Ethiopian spice blends and ingredients.",
+    link: "https://www.brundo.com"
   }
 ];
 

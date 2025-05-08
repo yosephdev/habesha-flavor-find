@@ -4,39 +4,39 @@ import { ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// In a real implementation, these would be fetched from a database or API
+// Enhanced featured products data with more realistic product information
 const featuredProducts = [
   {
     id: 1,
-    name: "Ethiopian Berbere Spice Blend",
+    name: "Mekelesha Ethiopian Berbere Spice",
     image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Authentic Ethiopian berbere spice mix, perfect for traditional dishes like Doro Wat.",
-    affiliateLink: "https://www.amazon.com/example-berbere-spice",
+    description: "Authentic Ethiopian berbere blend with over 15 spices including chili peppers, fenugreek, and Ethiopian cardamom. Perfect for Doro Wat and other traditional dishes.",
+    affiliateLink: "https://www.amazon.com/dp/B07NXSW5ZK",
     category: "Spices"
   },
   {
     id: 2,
-    name: "Organic Teff Flour",
+    name: "Bob's Red Mill Organic Teff Flour",
     image: "https://images.unsplash.com/photo-1586444248879-bc604a72be4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
-    description: "Premium organic teff flour for making authentic injera and other traditional breads.",
-    affiliateLink: "https://www.amazon.com/example-teff-flour",
+    description: "Premium 100% stone ground organic teff flour, the essential ingredient for authentic injera. Grown in Idaho with Ethiopian teff seeds.",
+    affiliateLink: "https://www.amazon.com/dp/B009RVKW6U",
     category: "Traditional Foods"
   },
   {
     id: 3,
-    name: "Ethiopian Coffee Ceremony Set",
+    name: "Traditional Ethiopian Coffee Ceremony Set",
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Complete traditional coffee ceremony set with jebena, cups, and roasting pan.",
-    affiliateLink: "https://www.etsy.com/example-coffee-ceremony",
+    description: "Complete handcrafted clay jebena coffee pot set with 6 ceramic sini cups, incense burner, and coffee roasting pan for authentic Ethiopian buna ceremonies.",
+    affiliateLink: "https://www.etsy.com/listing/1058249042/ethiopian-coffee-ceremony-set",
     category: "Cultural Goods"
   },
   {
     id: 4,
-    name: "Ethiopian Shiro Powder",
-    image: "https://images.unsplash.com/photo-1599940778173-e859d057a264?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2127&q=80",
-    description: "Traditional chickpea powder for making Shiro Wat, a staple Ethiopian dish.",
-    affiliateLink: "https://www.amazon.com/example-shiro-powder",
-    category: "Spices"
+    name: "Yirgacheffe Ethiopian Coffee Beans",
+    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2161&q=80",
+    description: "Fresh roasted whole bean Yirgacheffe coffee with bright citrus notes, floral aromas, and chocolate undertones. Sourced from family farms in the highlands of Ethiopia.",
+    affiliateLink: "https://www.amazon.com/dp/B08L6WP5CS",
+    category: "Traditional Foods"
   }
 ];
 
