@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -76,6 +75,13 @@ const Header = () => {
               onClick={toggleMenu}
             >
               Recipes & Blog
+            </Link>
+            <Link 
+              to="/recommendation" 
+              className="font-medium py-2 hover:text-habesha-terracotta transition-colors"
+              onClick={toggleMenu}
+            >
+              Recommendation
             </Link>
             <Link 
               to="/about" 

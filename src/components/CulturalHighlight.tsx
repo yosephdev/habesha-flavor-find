@@ -25,7 +25,7 @@ const CulturalHighlight = () => {
           <div className="order-1 md:order-2">
             <div className="aspect-square md:aspect-auto md:h-[400px] overflow-hidden rounded-lg shadow-xl">
               <img 
-                src="https://images.unsplash.com/photo-1603190287605-e6ade32fa852?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                src="/images/coffee-ceremony.png" 
                 alt="Ethiopian Coffee Ceremony" 
                 className="w-full h-full object-cover"
               />

@@ -4,39 +4,73 @@ import { ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// Enhanced featured products data with more realistic product information
+// Enhanced featured products data with comprehensive affiliate product information
 const featuredProducts = [
   {
     id: 1,
-    name: "Mekelesha Ethiopian Berbere Spice",
-    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Authentic Ethiopian berbere blend with over 15 spices including chili peppers, fenugreek, and Ethiopian cardamom. Perfect for Doro Wat and other traditional dishes.",
-    affiliateLink: "https://www.amazon.com/dp/B07NXSW5ZK",
-    category: "Spices"
+    name: "Berbere Spice Blend",
+    image: "/images/ethiopian-spices.png",
+    description: "Complex and aromatic Ethiopian blend featuring paprika, cayenne pepper, onion, fenugreek, cardamom, ginger, nutmeg, cinnamon, and coriander. Ideal for traditional stews or as a dry rub for meats.",
+    price: "$8.95",
+    affiliateLink: "https://www.spiceandtea.com/products/berbere-spice-blend",
+    category: "Essential Spices",
+    rating: "4.8/5",
+    vendor: "The Spice & Tea Exchange"
   },
   {
     id: 2,
-    name: "Bob's Red Mill Organic Teff Flour",
-    image: "https://images.unsplash.com/photo-1586444248879-bc604a72be4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
-    description: "Premium 100% stone ground organic teff flour, the essential ingredient for authentic injera. Grown in Idaho with Ethiopian teff seeds.",
-    affiliateLink: "https://www.amazon.com/dp/B009RVKW6U",
-    category: "Traditional Foods"
+    name: "Bob's Red Mill 100% Whole Grain Teff Flour",
+    image: "/images/injera-making.png",
+    description: "Pleasantly light, whole grain flour with a unique nutty flavor. Made from ancient teff grain, naturally gluten-free and a good source of iron and fiber. Traditional ingredient for making injera.",
+    price: "$6.99",
+    affiliateLink: "https://www.walmart.com/ip/Bob-s-Red-Mill-Teff-Flour-20-oz/567986437",
+    category: "Flour & Grains",
+    rating: "4.7/5",
+    vendor: "Bob's Red Mill"
   },
   {
     id: 3,
-    name: "Traditional Ethiopian Coffee Ceremony Set",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-    description: "Complete handcrafted clay jebena coffee pot set with 6 ceramic sini cups, incense burner, and coffee roasting pan for authentic Ethiopian buna ceremonies.",
-    affiliateLink: "https://www.etsy.com/listing/1058249042/ethiopian-coffee-ceremony-set",
-    category: "Cultural Goods"
+    name: "Handcrafted Ethiopian Coffee Ceremony Set",
+    image: "/images/coffee-ceremony.png",
+    description: "Authentic handcrafted coffee ceremony set including traditional clay coffee pot (jebena), handleless ceramic cups (finjal), incense burner, and serving tray. Perfect for hosting traditional ceremonies at home.",
+    price: "$75.00",
+    affiliateLink: "https://www.etsy.com/market/ethiopian_coffee_set",
+    category: "Cultural Items",
+    rating: "4.9/5",
+    vendor: "Etsy Artisans"
   },
   {
     id: 4,
-    name: "Yirgacheffe Ethiopian Coffee Beans",
-    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2161&q=80",
-    description: "Fresh roasted whole bean Yirgacheffe coffee with bright citrus notes, floral aromas, and chocolate undertones. Sourced from family farms in the highlands of Ethiopia.",
-    affiliateLink: "https://www.amazon.com/dp/B08L6WP5CS",
-    category: "Traditional Foods"
+    name: "Ethiopia Dry Process Yirga Cheffe Konga",
+    image: "/images/coffee-ceremony.png",
+    description: "Premium single-origin Grade 1 green coffee from Konga station. Direct-trade coffee with abundant sweetness, tasting notes of raspberry, blueberry compote, dried peach, and aromatic dried florals.",
+    price: "$7.25",
+    affiliateLink: "https://www.sweetmarias.com/ethiopia-dry-process-yirga-cheffe-konga-8132.html",
+    category: "Coffee Beans",
+    rating: "4.8/5",
+    vendor: "Sweet Maria's Coffee"
+  },
+  {
+    id: 5,
+    name: "Mitmita Hot Chili Blend",
+    image: "/images/ethiopian-spices.png",
+    description: "Fiery and aromatic hot chili pepper blend featuring Bird's Eye Chili, Korerima (Black Cardamom), Nigella Seed, clove, ginger, and cinnamon. Essential for authentic Ethiopian cuisine, traditionally used for Kitfo.",
+    price: "$12.99",
+    affiliateLink: "https://www.brundo.com/products/mitmita-hot-chili-pepper-blend-condiment",
+    category: "Essential Spices",
+    rating: "4.6/5",
+    vendor: "Brundo Spice Company"
+  },
+  {
+    id: 6,
+    name: "Organic Niter Kibbeh Ghee",
+    image: "/images/traditional-food.png",
+    description: "Traditional Ethiopian spiced clarified butter made from grass-fed cow milk. Infused with organic spices creating subtle curry flavor and aroma. Key ingredient in many Habesha dishes, suitable for high-heat cooking.",
+    price: "$14.99",
+    affiliateLink: "https://www.walmart.com/ip/Pure-Indian-Foods-Organic-Niter-Kibbeh-Ghee-7-8-oz-220-g/5070059665",
+    category: "Cooking Essentials",
+    rating: "4.7/5",
+    vendor: "Pure Indian Foods"
   }
 ];
 
@@ -51,20 +85,25 @@ const ProductCard = ({ product }: { product: typeof featuredProducts[0] }) => {
         />
       </div>
       <CardContent className="p-5">
-        <div className="mb-2">
+        <div className="flex justify-between items-start mb-2">
           <span className="inline-block px-2 py-1 text-xs font-medium bg-habesha-injera text-habesha-coffee rounded-full">
             {product.category}
           </span>
+          <span className="text-lg font-bold text-habesha-terracotta">{product.price}</span>
         </div>
-        <h3 className="text-lg font-semibold mb-2">{product.name}</h3>
-        <p className="text-sm text-gray-600 mb-4">{product.description}</p>
+        <h3 className="text-lg font-semibold mb-2 truncate">{product.name}</h3>
+        <p className="text-sm text-gray-600 mb-3 overflow-hidden" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{product.description}</p>
+        <div className="flex justify-between items-center mb-3">
+          <span className="text-sm text-gray-500">by {product.vendor}</span>
+          <span className="text-sm font-medium text-yellow-600">★ {product.rating}</span>
+        </div>
         <a 
           href={product.affiliateLink} 
           target="_blank" 
           rel="noopener noreferrer sponsored"
-          className="inline-flex items-center text-habesha-terracotta hover:text-habesha-berbere font-medium text-sm"
+          className="inline-flex items-center justify-center w-full bg-habesha-terracotta hover:bg-habesha-berbere text-white font-medium text-sm py-2 px-4 rounded transition-colors"
         >
-          View on Amazon <ExternalLink size={14} className="ml-1" />
+          View Product <ExternalLink size={14} className="ml-1" />
         </a>
       </CardContent>
     </Card>
@@ -76,14 +115,18 @@ const FeaturedProducts = () => {
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Discover Ethiopian Delights</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Curated Affiliate Products</h2>
           <div className="w-20 h-1 bg-habesha-amber mx-auto mb-6"></div>
-          <p className="max-w-2xl mx-auto text-gray-600">
-            Explore our curated selection of authentic Ethiopian products from trusted retailers around the world.
+          <p className="max-w-3xl mx-auto text-gray-600 mb-4">
+            Discover authentic Ethiopian ingredients, spices, and cultural items carefully selected for quality and authenticity. 
+            These products help you create traditional dishes and experience Ethiopian culture at home.
+          </p>
+          <p className="text-sm text-gray-500 italic">
+            We participate in affiliate marketing programs. When you purchase through our links, we may earn a commission at no extra cost to you. This helps us maintain and grow the platform.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {featuredProducts.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -92,7 +135,7 @@ const FeaturedProducts = () => {
         <div className="text-center">
           <Link to="/products">
             <Button className="bg-habesha-coffee hover:bg-habesha-teff text-white px-8">
-              View All Products
+              Explore Restaurant Directory
             </Button>
           </Link>
         </div>

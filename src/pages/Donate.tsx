@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -38,7 +37,7 @@ const Donate = () => {
         <main className="flex-grow">
           {/* Hero Section */}
           <div className="relative py-16 md:py-24 bg-cover bg-center" 
-               style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')" }}>
+               style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('/images/habesha-culture.png')" }}>
             <div className="container mx-auto px-4">
               <div className="max-w-3xl mx-auto text-center">
                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Support Our Mission</h1>
@@ -235,6 +234,50 @@ const Donate = () => {
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+          
+          {/* Why Donate Section */}
+          <section className="py-16 bg-gray-50">
+            <div className="container mx-auto px-4">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold">Why Your Support Matters</h2>
+                <p className="text-lg text-gray-700">
+                  Habesha Flavor Find is more than a website; it's a community-driven project dedicated to preserving and sharing the rich culinary traditions of Ethiopia and Eritrea. Your contribution directly fuels our mission.
+                </p>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <div className="flex-shrink-0 h-6 w-6 rounded-full bg-habesha-amber/20 text-habesha-amber flex items-center justify-center mr-4 mt-1">
+                      <span>&#10003;</span>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Expand Our Directory</h4>
+                      <p className="text-gray-600">Help us map more Habesha restaurants and grocers worldwide, making it easier for everyone to find a taste of home.</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="flex-shrink-0 h-6 w-6 rounded-full bg-habesha-amber/20 text-habesha-amber flex items-center justify-center mr-4 mt-1">
+                      <span>&#10003;</span>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Create Rich Content</h4>
+                      <p className="text-gray-600">Support the creation of in-depth articles, recipes, and cultural guides that celebrate the diversity of Habesha cuisine.</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start">
+                    <div className="flex-shrink-0 h-6 w-6 rounded-full bg-habesha-amber/20 text-habesha-amber flex items-center justify-center mr-4 mt-1">
+                      <span>&#10003;</span>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold">Support Local Artisans</h4>
+                      <p className="text-gray-600">Enable us to feature and promote small-scale Ethiopian and Eritrean producers of spices, coffee, and traditional crafts.</p>
+                    </div>
+                  </li>
+                </ul>
+                <p className="text-gray-700">
+                  Every donation, no matter the size, makes a significant impact. Thank you for being a vital part of our community.
+                </p>
               </div>
             </div>
           </section>

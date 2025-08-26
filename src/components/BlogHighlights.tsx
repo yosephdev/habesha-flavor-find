@@ -10,7 +10,7 @@ const blogPosts = [
     id: 1,
     title: "How to Make Perfect Injera at Home",
     excerpt: "Learn the secrets to making authentic, tangy injera with the perfect texture. Our detailed guide walks you through the fermentation process and cooking techniques.",
-    image: "https://images.unsplash.com/photo-1567547921-06eced7d8dfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+    image: "/images/injera-making.png",
     date: "March 15, 2023",
     slug: "perfect-injera-recipe"
   },
@@ -18,7 +18,7 @@ const blogPosts = [
     id: 2,
     title: "The Sacred Art of Ethiopian Orthodox Iconography",
     excerpt: "Discover the rich tradition of Ethiopian religious art, from ancient illuminated manuscripts to the distinctive style of Orthodox Christian icons.",
-    image: "https://images.unsplash.com/photo-1609209120063-38fffd274e60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80",
+    image: "/images/coffee-ceremony.png",
     date: "November 15, 2023",
     slug: "ethiopian-orthodox-iconography"
   },
@@ -26,7 +26,7 @@ const blogPosts = [
     id: 3,
     title: "Ethiopian New Year: Celebrating Enkutatash",
     excerpt: "Discover how Ethiopians celebrate their unique New Year, Enkutatash, which falls on September 11th and marks the end of the rainy season with flowers, song, and festive traditions.",
-    image: "https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80",
+    image: "/images/habesha-culture.png",
     date: "September 8, 2023",
     slug: "ethiopian-new-year-enkutatash"
   }
